@@ -3,114 +3,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dolvir — Autonomous Web3 Security Audit Engine</title>
-<meta name="description" content="Dolvir runs a full tier-1 smart-contract security audit — recon, multi-model exploit hunting, symbolic proofs, differential PoCs — in under an hour, for less than a cup of coffee.">
+<title>DOLVIR — Autonomous Web3 Security</title>
+<meta name="description" content="Autonomous tier-1 smart contract auditing. Multi-model exploit hunting, symbolic proofs, differential PoCs. Hours, not weeks.">
 <style>
-  :root{
-    --bg:#0a0e14; --panel:#111823; --line:#1e2a3a; --txt:#dbe4f0; --dim:#8aa0b8;
-    --acc:#3ddc97; --acc2:#59a7ff; --warn:#ffb454; --mono:'Consolas','SF Mono',monospace;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  header{padding:28px 0;border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between}
-  .logo{font-size:22px;font-weight:700;letter-spacing:.5px}
-  .logo span{color:var(--acc)}
-  .cta{background:var(--acc);color:#04140c;padding:9px 22px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}
-  .hero{padding:72px 0 56px;text-align:center;background:
-    radial-gradient(ellipse 80% 50% at 50% -10%,rgba(61,220,151,.13),transparent)}
-  .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15;max-width:820px;margin:0 auto}
-  .hero h1 em{color:var(--acc);font-style:normal}
-  .hero p.sub{color:var(--dim);max-width:640px;margin:20px auto 32px;font-size:18px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:860px;margin:44px auto 0}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-  .stat b{display:block;font-size:26px;color:var(--acc2)}
-  .stat span{font-size:12.5px;color:var(--dim)}
-  section{padding:64px 0;border-top:1px solid var(--line)}
-  h2{font-size:28px;margin-bottom:28px}
-  h2 small{display:block;font-size:13px;color:var(--acc);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
-  .card h3{font-size:17px;margin-bottom:8px;color:#fff}
-  .card p{color:var(--dim);font-size:14.5px}
-  .pipe{font-family:var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;font-size:14px;overflow-x:auto;white-space:pre;color:var(--dim)}
-  .pipe b{color:var(--acc)}
-  .pipe i{color:var(--acc2);font-style:normal}
-  ul.feat{list-style:none}
-  ul.feat li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line)}
-  ul.feat li:before{content:"▸";position:absolute;left:8px;color:var(--acc)}
-  footer{padding:40px 0;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-  footer a{color:var(--acc2);text-decoration:none}
-  .badge{display:inline-block;background:rgba(61,220,151,.12);color:var(--acc);border:1px solid rgba(61,220,151,.3);border-radius:999px;padding:4px 14px;font-size:12.5px;margin-bottom:22px}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap');
+:root{
+  --bg:#060809; --bg2:#0b0e11; --line:#161b20; --line2:#232a31;
+  --fg:#e8edf2; --dim:#7d8b99; --faint:#46525e;
+  --g:#2eff9e; --g-dim:rgba(46,255,158,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--g);color:#000}
+a{color:inherit;text-decoration:none}
+
+/* grain + grid backdrop */
+body:before{content:'';position:fixed;inset:0;z-index:-2;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:72px 72px;opacity:.25}
+body:after{content:'';position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(46,255,158,.05),transparent 60%)}
+
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:9;backdrop-filter:blur(12px);background:rgba(6,8,9,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.35em;font-weight:500}
+.brand b{color:var(--g);font-weight:500}
+.nav-links{display:flex;gap:32px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--dim)}
+.nav-links a:hover{color:var(--g)}
+.nav-links span{color:var(--faint)}
+@media(max-width:720px){.nav-links{display:none}}
+
+/* HERO */
+.hero{padding:calc(18vh - 40px) 0 14vh}
+.tag{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.22em;color:var(--g);margin-bottom:28px;display:flex;align-items:center;gap:14px}
+.tag:before{content:'';width:34px;height:1px;background:var(--g)}
+h1{font-weight:300;font-size:clamp(38px,7.2vw,86px);line-height:1.02;letter-spacing:-.03em;max-width:900px}
+h1 b{font-weight:500;color:var(--g)}
+.hero-meta{margin-top:44px;display:flex;gap:44px;flex-wrap:wrap}
+.hm{border-left:1px solid var(--line2);padding-left:18px}
+.hm b{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:400;display:block;color:var(--fg)}
+.hm b i{font-style:normal;color:var(--g)}
+.hm span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+/* SECTIONS */
+section{padding:96px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:56px;gap:20px;flex-wrap:wrap}
+h2{font-weight:300;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.02em}
+h2 small{display:block;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.25em;color:var(--g);margin-bottom:14px;font-weight:400}
+.idx{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint);letter-spacing:.2em}
+
+/* CAPABILITIES */
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));border:1px solid var(--line)}
+.cap{padding:30px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s;position:relative}
+.cap:hover{background:var(--bg2)}
+.cap:hover .num{color:var(--g)}
+.num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint);letter-spacing:.2em;margin-bottom:16px;transition:color .25s}
+.cap h3{font-weight:500;font-size:15.5px;margin-bottom:9px}
+.cap p{font-size:13.5px;color:var(--dim);line-height:1.65;font-weight:300}
+
+/* PIPELINE */
+.pipe{font-family:'JetBrains Mono',monospace;font-size:clamp(11.5px,1.35vw,13.5px);border:1px solid var(--line);background:rgba(11,14,17,.6)}
+.step{display:grid;grid-template-columns:86px 1fr auto;gap:18px;align-items:center;padding:15px 24px;border-bottom:1px solid var(--line);transition:background .2s}
+.step:last-child{border-bottom:none}
+.step:hover{background:var(--g-dim)}
+.step:hover .sn{color:var(--g)}
+.sn{color:var(--faint);letter-spacing:.12em;font-size:11px;transition:color .2s}
+.sd{color:var(--fg);font-weight:400}
+.st{color:var(--faint);font-size:11px;letter-spacing:.08em;text-align:right}
+.st.ok{color:var(--g)}
+
+/* RECORD */
+.rec{width:100%;border-collapse:collapse;font-size:13.5px}
+.rec th{font-family:'JetBrains Mono',monospace;font-weight:400;font-size:10.5px;letter-spacing:.2em;color:var(--faint);text-align:left;padding:0 18px 16px;text-transform:uppercase}
+.rec td{padding:19px 18px;border-top:1px solid var(--line);vertical-align:top}
+.rec tr:hover td{background:var(--bg2)}
+.rt{font-weight:500;font-size:14.5px}
+.rd{color:var(--dim);font-weight:300;font-size:13px;margin-top:4px;line-height:1.6}
+.sev{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.15em;padding:4px 10px;border:1px solid;white-space:nowrap}
+.sev.high{color:var(--g);border-color:rgba(46,255,158,.4)}
+.sev.med{color:#ffd479;border-color:rgba(255,212,121,.35)}
+.sev.op{color:var(--dim);border-color:var(--line2)}
+
+/* CONTACT */
+.ct{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.ct h2{max-width:520px}
+.mail{font-family:'JetBrains Mono',monospace;font-size:clamp(18px,3vw,28px);color:var(--g);border-bottom:1px solid rgba(46,255,158,.35);padding-bottom:8px;transition:border-color .2s}
+.mail:hover{border-color:var(--g)}
+
+footer{padding:34px 0;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--faint);flex-wrap:wrap;gap:14px}
+.foot a:hover{color:var(--g)}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <div class="logo">DOL<span>VIR</span></div>
-  <a class="cta" href="#contact">Request Audit</a>
+
+<nav><div class="wrap nav">
+  <div class="brand">DOL<b>VIR</b></div>
+  <div class="nav-links">
+    <a href="#capabilities">CAPABILITIES</a>
+    <a href="#pipeline">PIPELINE</a>
+    <a href="#record">RECORD</a>
+    <a href="#engage">CONTACT</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="tag">AUTONOMOUS WEB3 SECURITY AUDITING</div>
+  <h1>Exploits found. Proven.<br><b>Reported same-day.</b></h1>
+  <div class="hero-meta">
+    <div class="hm"><b>5<i>,</i>700<sup>+</sup></b><span>production LOC audited</span></div>
+    <div class="hm"><b>190<sup>+</sup></b><span>quote-verified verdicts</span></div>
+    <div class="hm"><b>&lt;<i>24</i>h</b><span>hunt → confirmed PoC</span></div>
+    <div class="hm"><b>100<i>%</i></b><span>hunt-surface coverage</span></div>
+  </div>
 </div></header>
 
-<div class="hero"><div class="wrap">
-  <div class="badge">◆ Autonomous Tier-1 Web3 Security Engine</div>
-  <h1>Full smart-contract audits.<br><em>Proof-driven.</em> Delivered in hours — not weeks.</h1>
-  <p class="sub">Dolvir fuses static analysis, symbolic proving, stateful fuzzing and a multi-model LLM crossfire into one pipeline that hunts, verifies and proves exploitability — with every claim anchored to verbatim source.</p>
-  <div class="stats">
-    <div class="stat"><b>5,700+</b><span>LOC audited in production campaigns</span></div>
-    <div class="stat"><b>190+</b><span>forensic function-level verdicts</span></div>
-    <div class="stat"><b>&lt;$0.20</b><span>marginal cost per full audit</span></div>
-    <div class="stat"><b>100%</b><span>quote-verified coverage of hunt surface</span></div>
+<section id="capabilities"><div class="wrap">
+  <div class="sec-head"><h2><small>/ 01</small>Capabilities</h2><div class="idx">SEC.AUDIT.ENGINE</div></div>
+  <div class="caps">
+    <div class="cap"><div class="num">CAP—01</div><h3>Tier-1 Protocol Audits</h3><p>Full nine-stage automated pipeline: scope, static graphs, multi-model hunting, proofs. 2,500-line protocol done inside one day.</p></div>
+    <div class="cap"><div class="num">CAP—02</div><h3>Multi-Model Adversarial Hunting</h3><p>Three independent frontier models hunt the same surface from exploit, analysis and falsification tracks. Consensus kills noise.</p></div>
+    <div class="cap"><div class="num">CAP—03</div><h3>Machined Proof</h3><p>Halmos symbolic execution plus Medusa stateful fuzzing. Every survivor must break an invariant mechanically — opinion never ships.</p></div>
+    <div class="cap"><div class="num">CAP—04</div><h3>Differential PoC Generation</h3><p>Runnable Foundry exploits per finding, zero mainnet transactions. Judges reproduce the money path in minutes.</p></div>
+    <div class="cap"><div class="num">CAP—05</div><h3>Anti-Hallucination Ledger</h3><p>Findings exist only with verbatim source quotes machine-verified against compiled artifacts. Fabricated bugs are structurally impossible.</p></div>
+    <div class="cap"><div class="num">CAP—06</div><h3>Battlefield Continuity</h3><p>Checkpointed ledger design survived four live hardware crashes in one campaign without losing a single finding or token.</p></div>
   </div>
-</div></div>
+</div></section>
 
-<section><div class="wrap">
-  <h2><small>The Pipeline</small>Nine stages. Zero hand-waving.</h2>
+<section id="pipeline"><div class="wrap">
+  <div class="sec-head"><h2><small>/ 02</small>Pipeline</h2><div class="idx">9 STAGES · FULLY AUTONOMOUS</div></div>
   <div class="pipe">
-<b>STAGE 00</b>  Duplicate / release-diff / live-state gate ............ <i>GO · no-op</i>
-<b>STAGE 01</b>  forge build · slither graphs · dependency packs ....... <i>deterministic</i>
-<b>STAGE 02</b>  frontier architect · symbol validation ................ <i>10+ invariants</i>
-<b>STAGE 03</b>  corpus pattern matcher ................................ <i>historical bugs → hypotheses</i>
-<b>STAGE 04</b>  <i>EXP / ANA / ADV</i> 3-track hunt × every function ....... <i>verbatim-quote verified</i>
-<b>STAGE 05</b>  static reconciliation vs analyzer findings ............ <i>contradictions kill</i>
-<b>STAGE 06</b>  halmos symbolic proof · medusa stateful fuzz .......... <i>CPU, millions of paths</i>
-<b>STAGE 07</b>  differential PoC — runnable Foundry exploit demos ..... <i>0-mainnet-tx</i>
-<b>STAGE 08</b>  cold-context judgment — blind severity grading ........ <i>bias-controlled</i>
-<b>STAGE 09</b>  confirmed findings · SARIF · submit-ready reports
+    <div class="step"><span class="sn">STAGE 00</span><span class="sd">Duplicate, release-diff &amp; live-state gate</span><span class="st ok">0 TOKENS</span></div>
+    <div class="step"><span class="sn">STAGE 01</span><span class="sd">forge build · slither graphs · dependency packing</span><span class="st ok">DETERMINISTIC</span></div>
+    <div class="step"><span class="sn">STAGE 02</span><span class="sd">Frontier architecture synthesis &amp; symbol validation</span><span class="st ok">INVARIANTS</span></div>
+    <div class="step"><span class="sn">STAGE 03</span><span class="sd">Corpus pattern-matching → attack hypotheses</span><span class="st ok">HISTORY</span></div>
+    <div class="step"><span class="sn">STAGE 04</span><span class="sd">EXP / ANA / ADV triple-track hunt × every function</span><span class="st ok">QUOTE-VERIFIED</span></div>
+    <div class="step"><span class="sn">STAGE 05</span><span class="sd">Static reconciliation against analyzer findings</span><span class="st">FILTER</span></div>
+    <div class="step"><span class="sn">STAGE 06</span><span class="sd">Halmos proofs · Medusa fuzzing · invariant breaking</span><span class="st ok">MACHINE</span></div>
+    <div class="step"><span class="sn">STAGE 07</span><span class="sd">Differential proof-of-concept authoring</span><span class="st ok">FOUNDRY</span></div>
+    <div class="step"><span class="sn">STAGE 08</span><span class="sd">Cold-context severity judgment (bias-controlled)</span><span class="st">BLIND</span></div>
+    <div class="step"><span class="sn">STAGE 09</span><span class="sd">Confirmed findings · SARIF · submission packaging</span><span class="st ok">OUTPUT</span></div>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <h2><small>Why It Wins</small>Built offense-first.</h2>
-  <div class="grid">
-    <div class="card"><h3>⚡ Multi-Model Crossfire</h3><p>Exploit-hunting, adversarial-analysis and falsification tracks run on different frontier models — convergent findings are signal, divergences get re-attacked.</p></div>
-    <div class="card"><h3>🔒 Anti-Hallucination Leash</h3><p>No finding exists unless a verbatim source quote survives machine verification against the compiled artifact. Invented bugs are structurally impossible.</p></div>
-    <div class="card"><h3>🧪 Proof, Not Opinion</h3><p>Survivors face symbolic proofs (halmos), million-path fuzzing (medusa) and a runnable differential PoC. "Likely" never ships — proven or dropped.</p></div>
-    <div class="card"><h3>💥 Crash-Proof Durability</h3><p>Checkpoint ledger design survived 4 live hardware crashes during rollout campaigns — zero findings lost, zero re-spend. Your audit cannot die.</p></div>
-    <div class="card"><h3>🎯 Duplicate Shield</h3><p>Stage-00 gate fences already-patched code, prior reports and known issues before a single token burns — you pay only for new signal.</p></div>
-    <div class="card"><h3>📜 Submit-Ready Output</h3><p>Confirmed findings arrive as bounty-program-formatted reports with severity rationale, root cause, locations and reproducible PoC — upload and go.</p></div>
-  </div>
+<section id="record"><div class="wrap">
+  <div class="sec-head"><h2><small>/ 03</small>Field Record</h2><div class="idx">2026 → PRESENT</div></div>
+  <table class="rec">
+    <thead><tr><th>Engagement</th><th>Finding</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><div class="rt">Ethermint</div><div class="rd">Cross-module consensus integration</div></td>
+        <td><div class="rt">Nonce rollback / CALL replay</div><div class="rd">Long-range replay across versions, surfaced by release-diff differential</div></td>
+        <td><span class="sev high">CONFIRMED HIGH</span></td>
+      </tr>
+      <tr>
+        <td><div class="rt">Whitechain Bridge</div><div class="rd">EVM ↔ Tron native bridge</div></td>
+        <td><div class="rt">6 clusters incl. relayed-message replay</div><div class="rd">1,553 LOC core — HIGH replay candidate + ERC20 phantom-credit class</div></td>
+        <td><span class="sev med">VERIFICATION</span></td>
+      </tr>
+      <tr>
+        <td><div class="rt">Sky · Obex Allocator</div><div class="rd">$229M TVL capital-allocation stack</div></td>
+        <td><div class="rt">Unauthenticated callback hazard</div><div class="rd">2,687 LOC audited to 100% coverage — fortress verdict, hazard isolated</div></td>
+        <td><span class="sev med">CONFIRMED MED</span></td>
+      </tr>
+      <tr>
+        <td><div class="rt">HackenProof Campaigns</div><div class="rd">Live bounty programs</div></td>
+        <td><div class="rt">Accepted submissions</div><div class="rd">Program-verified reports with reproducible local PoCs</div></td>
+        <td><span class="sev op">ACCEPTED</span></td>
+      </tr>
+    </tbody>
+  </table>
 </div></section>
 
-<section><div class="wrap">
-  <h2><small>Field Record</small>Proven in live campaigns.</h2>
-  <ul class="feat">
-    <li><b>Ethermint</b> — cross-module nonce-rollback replay (CONFIRMED HIGH, CVSS 7.5) via cross-version differential analysis — accepted to program triage</li>
-    <li><b>Sky Allocator (Obex)</b> — 2,687 LOC, 100%/100% quote-verified coverage, fortress verdict + unauthenticated callback hazard isolated in 48h</li>
-    <li><b>Whitechain Bridge</b> — 6 MED+ clusters in 1,553 LOC incl. relayed-message replay candidate — hunt-to-confirmation inside a single day</li>
-  </ul>
+<section id="engage"><div class="wrap ct">
+  <h2><small>/ 04</small>Put the engine on your codebase.</h2>
+  <a class="mail" href="mailto:avaio@protonmail.com">avaio@protonmail.com</a>
 </div></section>
 
-<section id="contact"><div class="wrap">
-  <h2><small>Contact</small>Put the engine on your codebase.</h2>
-  <div class="grid">
-    <div class="card"><h3>Programs &amp; Engagements</h3><p>Bug-bounty campaigns, pre-deployment audits, incremental diffs on releases.</p><p style="margin-top:10px;font-family:var(--mono);color:var(--acc)">via github.com/dolvir</p></div>
-    <div class="card"><h3>Response Time</h3><p>Gate verdict in minutes. Full tier-1 pass same-day. Confirmed+proven findings typically &lt; 24h.</p></div>
-  </div>
-</div></section>
-
-<footer><div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:10px">
-  <div>© 2027 Dolvir — offense-first security systems</div>
-  <div><a href="https://github.com/dolvir">github.com/dolvir</a></div>
+<footer><div class="wrap foot">
+  <div>© 2027 DOLVIR</div>
+  <div>OFFENSE-FIRST SECURITY SYSTEMS</div>
+  <div><a href="https://github.com/Dolvir">GITHUB↗</a></div>
 </div></footer>
+
 </body>
 </html>
