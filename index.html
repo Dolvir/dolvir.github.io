@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dolvir — Autonomous Web3 Security Audit Engine</title>
+<meta name="description" content="Dolvir runs a full tier-1 smart-contract security audit — recon, multi-model exploit hunting, symbolic proofs, differential PoCs — in under an hour, for less than a cup of coffee.">
+<style>
+  :root{
+    --bg:#0a0e14; --panel:#111823; --line:#1e2a3a; --txt:#dbe4f0; --dim:#8aa0b8;
+    --acc:#3ddc97; --acc2:#59a7ff; --warn:#ffb454; --mono:'Consolas','SF Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{padding:28px 0;border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-size:22px;font-weight:700;letter-spacing:.5px}
+  .logo span{color:var(--acc)}
+  .cta{background:var(--acc);color:#04140c;padding:9px 22px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}
+  .hero{padding:72px 0 56px;text-align:center;background:
+    radial-gradient(ellipse 80% 50% at 50% -10%,rgba(61,220,151,.13),transparent)}
+  .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15;max-width:820px;margin:0 auto}
+  .hero h1 em{color:var(--acc);font-style:normal}
+  .hero p.sub{color:var(--dim);max-width:640px;margin:20px auto 32px;font-size:18px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:860px;margin:44px auto 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .stat b{display:block;font-size:26px;color:var(--acc2)}
+  .stat span{font-size:12.5px;color:var(--dim)}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:28px;margin-bottom:28px}
+  h2 small{display:block;font-size:13px;color:var(--acc);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+  .card h3{font-size:17px;margin-bottom:8px;color:#fff}
+  .card p{color:var(--dim);font-size:14.5px}
+  .pipe{font-family:var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;font-size:14px;overflow-x:auto;white-space:pre;color:var(--dim)}
+  .pipe b{color:var(--acc)}
+  .pipe i{color:var(--acc2);font-style:normal}
+  ul.feat{list-style:none}
+  ul.feat li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line)}
+  ul.feat li:before{content:"▸";position:absolute;left:8px;color:var(--acc)}
+  footer{padding:40px 0;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:var(--acc2);text-decoration:none}
+  .badge{display:inline-block;background:rgba(61,220,151,.12);color:var(--acc);border:1px solid rgba(61,220,151,.3);border-radius:999px;padding:4px 14px;font-size:12.5px;margin-bottom:22px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">DOL<span>VIR</span></div>
+  <a class="cta" href="#contact">Request Audit</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="badge">◆ Autonomous Tier-1 Web3 Security Engine</div>
+  <h1>Full smart-contract audits.<br><em>Proof-driven.</em> Delivered in hours — not weeks.</h1>
+  <p class="sub">Dolvir fuses static analysis, symbolic proving, stateful fuzzing and a multi-model LLM crossfire into one pipeline that hunts, verifies and proves exploitability — with every claim anchored to verbatim source.</p>
+  <div class="stats">
+    <div class="stat"><b>5,700+</b><span>LOC audited in production campaigns</span></div>
+    <div class="stat"><b>190+</b><span>forensic function-level verdicts</span></div>
+    <div class="stat"><b>&lt;$0.20</b><span>marginal cost per full audit</span></div>
+    <div class="stat"><b>100%</b><span>quote-verified coverage of hunt surface</span></div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2><small>The Pipeline</small>Nine stages. Zero hand-waving.</h2>
+  <div class="pipe">
+<b>STAGE 00</b>  Duplicate / release-diff / live-state gate ............ <i>GO · no-op</i>
+<b>STAGE 01</b>  forge build · slither graphs · dependency packs ....... <i>deterministic</i>
+<b>STAGE 02</b>  frontier architect · symbol validation ................ <i>10+ invariants</i>
+<b>STAGE 03</b>  corpus pattern matcher ................................ <i>historical bugs → hypotheses</i>
+<b>STAGE 04</b>  <i>EXP / ANA / ADV</i> 3-track hunt × every function ....... <i>verbatim-quote verified</i>
+<b>STAGE 05</b>  static reconciliation vs analyzer findings ............ <i>contradictions kill</i>
+<b>STAGE 06</b>  halmos symbolic proof · medusa stateful fuzz .......... <i>CPU, millions of paths</i>
+<b>STAGE 07</b>  differential PoC — runnable Foundry exploit demos ..... <i>0-mainnet-tx</i>
+<b>STAGE 08</b>  cold-context judgment — blind severity grading ........ <i>bias-controlled</i>
+<b>STAGE 09</b>  confirmed findings · SARIF · submit-ready reports
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><small>Why It Wins</small>Built offense-first.</h2>
+  <div class="grid">
+    <div class="card"><h3>⚡ Multi-Model Crossfire</h3><p>Exploit-hunting, adversarial-analysis and falsification tracks run on different frontier models — convergent findings are signal, divergences get re-attacked.</p></div>
+    <div class="card"><h3>🔒 Anti-Hallucination Leash</h3><p>No finding exists unless a verbatim source quote survives machine verification against the compiled artifact. Invented bugs are structurally impossible.</p></div>
+    <div class="card"><h3>🧪 Proof, Not Opinion</h3><p>Survivors face symbolic proofs (halmos), million-path fuzzing (medusa) and a runnable differential PoC. "Likely" never ships — proven or dropped.</p></div>
+    <div class="card"><h3>💥 Crash-Proof Durability</h3><p>Checkpoint ledger design survived 4 live hardware crashes during rollout campaigns — zero findings lost, zero re-spend. Your audit cannot die.</p></div>
+    <div class="card"><h3>🎯 Duplicate Shield</h3><p>Stage-00 gate fences already-patched code, prior reports and known issues before a single token burns — you pay only for new signal.</p></div>
+    <div class="card"><h3>📜 Submit-Ready Output</h3><p>Confirmed findings arrive as bounty-program-formatted reports with severity rationale, root cause, locations and reproducible PoC — upload and go.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><small>Field Record</small>Proven in live campaigns.</h2>
+  <ul class="feat">
+    <li><b>Ethermint</b> — cross-module nonce-rollback replay (CONFIRMED HIGH, CVSS 7.5) via cross-version differential analysis — accepted to program triage</li>
+    <li><b>Sky Allocator (Obex)</b> — 2,687 LOC, 100%/100% quote-verified coverage, fortress verdict + unauthenticated callback hazard isolated in 48h</li>
+    <li><b>Whitechain Bridge</b> — 6 MED+ clusters in 1,553 LOC incl. relayed-message replay candidate — hunt-to-confirmation inside a single day</li>
+  </ul>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2><small>Contact</small>Put the engine on your codebase.</h2>
+  <div class="grid">
+    <div class="card"><h3>Programs &amp; Engagements</h3><p>Bug-bounty campaigns, pre-deployment audits, incremental diffs on releases.</p><p style="margin-top:10px;font-family:var(--mono);color:var(--acc)">via github.com/dolvir</p></div>
+    <div class="card"><h3>Response Time</h3><p>Gate verdict in minutes. Full tier-1 pass same-day. Confirmed+proven findings typically &lt; 24h.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:10px">
+  <div>© 2027 Dolvir — offense-first security systems</div>
+  <div><a href="https://github.com/dolvir">github.com/dolvir</a></div>
+</div></footer>
+</body>
+</html>
