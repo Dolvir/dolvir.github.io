@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- DOLVIR mark: angular circuit-D, emerald on near-black -->
+  <rect width="128" height="128" rx="22" fill="#0A0C0B"/>
+  <g fill="none" stroke="#2EFF9E" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- outer angular D -->
+    <path d="M34 22 H74 L102 48 V80 L74 106 H34 Z"/>
+    <!-- inner counter (negative D) -->
+    <path d="M56 48 H72 L84 60 V68 L72 80 H56 Z" stroke-width="6"/>
+  </g>
+  <!-- circuit ticks -->
+  <g stroke="#2EFF9E" stroke-width="4" opacity=".85">
+    <line x1="18" y1="34" x2="30" y2="34"/>
+    <line x1="18" y1="94" x2="30" y2="94"/>
+    <line x1="98" y1="22" x2="98" y2="14"/>
+    <line x1="112" y1="64" x2="120" y2="64" opacity=".5"/>
+  </g>
+</svg>
