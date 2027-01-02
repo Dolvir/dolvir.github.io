@@ -9,7 +9,7 @@
 <meta property="og:image" content="assets/logo512.png">
 <meta property="og:title" content="Dolvir — Autonomous Web3 Security">
 <meta property="og:description" content="Offense-first autonomous audit engine. Verified exploits delivered same-day.">
-<meta name="description" content="Autonomous tier-1 smart contract auditing. 7,300+ LOC audited, 60+ vulnerabilities surfaced, exploits proven same-day.">
+<meta name="description" content="Autonomous tier-1 smart contract &amp; L1 auditing. 22,000+ LOC audited, 60+ vulnerabilities surfaced, differential PoCs proven same-day.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
 :root{
@@ -124,7 +124,7 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
   <p class="sub">Dolvir is an offense-first Web3 security engine: <b>three frontier AI models</b> attack your codebase in consensus, <b>symbolic provers and fuzzers</b> verify every suspicion mechanically, and a runnable exploit demonstrates the damage — before a human analyst would have finished scoping.</p>
 
   <div class="wall" data-c>
-    <div class="cell"><div class="big"><i data-c="7300">7300</i><i>+</i></div><div class="lab">Lines of code audited</div></div>
+    <div class="cell"><div class="big"><i data-c="22000">22000</i><i>+</i></div><div class="lab">Lines of code audited</div></div>
     <div class="cell"><div class="big"><i data-c="60">60</i><i>+</i></div><div class="lab">Bugs &amp; hazards surfaced</div></div>
     <div class="cell"><div class="big"><i data-c="330">330</i><i>+</i></div><div class="lab">Forensic function verdicts</div></div>
     <div class="cell"><div class="big"><i data-c="100">100</i><i>%</i></div><div class="lab">Hunt-surface coverage</div></div>
@@ -132,15 +132,15 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
 </header>
 
 <div class="mq"><div class="mq-in">
-  <span>L1 CONSENSUS CHAIN <b>CONFIRMED HIGH</b></span><span>·</span>
-  <span>NATIVE CROSS-CHAIN BRIDGE <b>6 CLUSTERS</b></span><span>·</span>
+  <span>L1 CONSENSUS CHAIN <b>DIFFERENTIAL-PROVEN</b></span><span>·</span>
+  <span>NATIVE CROSS-CHAIN BRIDGE <b>2 GOLD POCS</b></span><span>·</span>
   <span>CAPITAL ALLOCATION STACK <b>$229M TVL</b></span><span>·</span>
-  <span>LIVE BOUNTY PROGRAMS <b>ACCEPTED</b></span><span>·</span>
+  <span>ACTIVE BOUNTY CAMPAIGNS <b>EMBARGOED</b></span><span>·</span>
   <span>ZERO-CAP EXPLOIT ANALYSIS <b>FORTRESS-GRADED</b></span><span>·</span>
-  <span>L1 CONSENSUS CHAIN <b>CONFIRMED HIGH</b></span><span>·</span>
-  <span>NATIVE CROSS-CHAIN BRIDGE <b>6 CLUSTERS</b></span><span>·</span>
+  <span>L1 CONSENSUS CHAIN <b>DIFFERENTIAL-PROVEN</b></span><span>·</span>
+  <span>NATIVE CROSS-CHAIN BRIDGE <b>2 GOLD POCS</b></span><span>·</span>
   <span>CAPITAL ALLOCATION STACK <b>$229M TVL</b></span><span>·</span>
-  <span>LIVE BOUNTY PROGRAMS <b>ACCEPTED</b></span><span>·</span>
+  <span>ACTIVE BOUNTY CAMPAIGNS <b>EMBARGOED</b></span><span>·</span>
   <span>ZERO-CAP EXPLOIT ANALYSIS <b>FORTRESS-GRADED</b></span><span>·</span>
 </div></div>
 
@@ -149,21 +149,21 @@ footer{padding:32px 0;border-top:1px solid var(--line)}
 
   <div class="kills" data-c>
     <div class="kill">
-      <div class="stamp high">CONFIRMED HIGH · CVSS 7.5</div>
+      <div class="stamp high">EMBARGOED · DIFF-PROVEN</div>
       <div class="kk">KILL—01 <span>L1 CONSENSUS CHAIN</span></div>
       <h3>Layer-1 Consensus Stack</h3>
-      <div class="vec">// nonce-rollback &rarr; CALL replay</div>
-      <p>Cross-module state desynchronization let an attacker roll transaction nonces backwards and replay historical CALL frames across released versions. Surfaced by release-diff differential — the exact technique that skips years of code churn. Client identity withheld under embargo.</p>
-      <div class="meta"><span>CLASS <b>REPLAY</b></span><span>PATH <b>RELEASE-DIFF</b></span></div>
+      <div class="vec">// cross-module state desync</div>
+      <p>Cross-module state desynchronization between transaction validation and execution surfaced on production-grade Go/Cosmos code. Verified end-to-end via zero-mock differential execution (passes on unpatched build, blocked by minimal patch). Client identity and exact mechanics withheld under active program embargo.</p>
+      <div class="meta"><span>CLASS <b>STATE-DESYNC</b></span><span>ORACLE <b>DIFFERENTIAL</b></span></div>
     </div>
 
     <div class="kill">
-      <div class="stamp verify">6 CLUSTERS · 1 HIGH</div>
+      <div class="stamp verify">2 GOLD POCS · IN TRIAGE</div>
       <div class="kk">KILL—02 <span>EVM&#8596;TRON BRIDGE</span></div>
       <h3>Native Cross-Chain Bridge</h3>
-      <div class="vec">// message-replay &middot; phantom-credit class</div>
-      <p>1,553 LOC of production bridge audited to 100% quote-verified coverage. Headline: unguarded relayed-message unlock — replay potential on the coin-release path. Corroborated by static analyzer + triple-model consensus. Held to the house bar — it ships only with a runnable exploit attached.</p>
-      <div class="meta"><span>SURFACE <b>UNLOCK/RELAY</b></span><span>MODE <b>PERMISSIONLESS</b></span></div>
+      <div class="vec">// validation &amp; mapping integrity</div>
+      <p>1,553 LOC of production bridge audited to 100% quote-verified coverage across EVM and Tron modules. Real defects proven with standalone Foundry PoCs and differential patch verification; privileged-role false positives mechanically eliminated before reporting.</p>
+      <div class="meta"><span>SURFACE <b>BRIDGE/MAPPER</b></span><span>ORACLE <b>DIFFERENTIAL</b></span></div>
     </div>
 
     <div class="kill">
